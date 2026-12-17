@@ -38,6 +38,8 @@ telepathy enabled software, such as empathy.
 %autosetup -p1
 
 %build
+# Clang rejects the generated Telepathy stubs' function-pointer types.
+export CFLAGS="%{optflags} -Wno-incompatible-function-pointer-types"
 %configure PYTHON=%{__python}
 %make_build
 
